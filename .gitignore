@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Claude
+.claude/
+.claude-cache/
+
+# IDE
+.vscode/
+.idea/
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Type Checkers
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Ruff
+.ruff_cache/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# SQLite
+*.sqlite3
+*.db
+
+# Coverage
+coverage.xml
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# Secrets
+secrets.json
+credentials.json
+service-account.json
+
+# FastAPI
+.fastapi/
+
+# PyCharm
+.idea/
+
+# VSCode local settings
+.vscode/settings.json
+
+# AI generated caches
+.anthropic/
+.cursor/
+.cursor-cache/
+
+# Node (agar frontend ham bo'lsa)
+node_modules/
+.next/
+.nuxt/
+dist/

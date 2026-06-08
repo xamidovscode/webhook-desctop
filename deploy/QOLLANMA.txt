@@ -1,0 +1,125 @@
+================================================================
+  QR -> WEBHOOK  —  O'RNATISH QO'LLANMASI (0 dan)
+================================================================
+
+NIMA QILADI:
+  Kompyuterga ulangan QR/barcode skaner biror kodni o'qiganda,
+  o'qilgan ma'lumotni avtomatik ravishda serverga (webhook) yuboradi.
+  Kompyuter o'chib-yoqilsa ham o'zi qayta ishga tushadi.
+
+  Server manzili (exe ichida sozlangan):
+    https://dahua.imb-api.uz/api/v1/fdb/backup/
+
+
+----------------------------------------------------------------
+  PAKET ICHIDAGI FAYLLAR
+----------------------------------------------------------------
+  qr_webhook.exe   - asosiy dastur (Python kerak EMAS)
+  ORNATISH.bat     - o'rnatish (ikki marta bosing)
+  OCHIRISH.bat     - o'chirish (ikki marta bosing)
+  install.ps1      - o'rnatish skripti (ORNATISH.bat shuni chaqiradi)
+  uninstall.ps1    - o'chirish skripti
+  QOLLANMA.txt     - shu fayl
+
+
+----------------------------------------------------------------
+  TALABLAR
+----------------------------------------------------------------
+  1. Windows 10 yoki 11 kompyuter.
+  2. QR/barcode skaner "klaviatura rejimi" (HID keyboard) da bo'lsin
+     — bu deyarli barcha USB skanerlarda standart rejim.
+  3. Internet (webhook serverga yuborilishi uchun).
+  4. Kompyuter biror foydalanuvchi bilan ishlaydi (login qilingan holda).
+
+
+----------------------------------------------------------------
+  1-QADAM:  Faylni doimiy joyga qo'ying
+----------------------------------------------------------------
+  Butun papkani doimiy joyga ko'chiring, masalan:
+
+      C:\QRWebhook\
+
+  MUHIM: O'rnatgandan keyin bu papkani O'CHIRMANG va KO'CHIRMANG.
+  Vazifa shu joydagi qr_webhook.exe ga bog'lanadi.
+
+
+----------------------------------------------------------------
+  2-QADAM:  O'rnating
+----------------------------------------------------------------
+  "ORNATISH.bat" faylini ikki marta bosing.
+
+  - "Tayyor. Vazifa o'rnatildi..." yozuvi chiqsa — bo'ldi.
+  - Agar "ruxsat yo'q" (Access denied) xatosi chiqsa:
+      ORNATISH.bat ustiga o'ng tugma -> "Run as administrator".
+
+  Eslatma: Birinchi marta SmartScreen "Windows protected your PC"
+  desa -> "More info" -> "Run anyway" bosing (bu PyInstaller exe,
+  imzosi yo'q, lekin xavfsiz).
+
+
+----------------------------------------------------------------
+  3-QADAM:  Tekshiring
+----------------------------------------------------------------
+  Skaner bilan biror QR/barcode skanlang.
+  So'ng quyidagi log faylni oching:
+
+      C:\Users\<FOYDALANUVCHI>\AppData\Local\QRWebhook\qr_webhook.log
+
+  (Manzilni tez ochish: Win+R -> %LOCALAPPDATA%\QRWebhook -> Enter)
+
+  Logda quyidagicha qatorlar bo'lishi kerak:
+      [SKAN] device=... data='...'      <- skan o'qildi
+      POST OK  HTTP 200                 <- serverga yuborildi
+
+  Agar shu ko'rinsa — hammasi ishlayapti!
+
+
+----------------------------------------------------------------
+  4-QADAM (TAVSIYA):  Avto-login yoqing
+----------------------------------------------------------------
+  Kompyuter o'chib-yoqilganda HECH KIM qo'l tegizmasdan o'zi
+  ishlashi uchun, foydalanuvchi avtomatik kirsin:
+
+  1. Win+R -> netplwiz -> Enter
+  2. Foydalanuvchini tanlang
+  3. "Users must enter a user name and password..." belgisini OLIB tashlang
+  4. OK -> parolni 2 marta kiriting -> OK
+  5. Kompyuterni qayta yoqib tekshiring.
+
+  Shundan keyin: kompyuter yoqiladi -> o'zi login bo'ladi ->
+  dastur o'zi ishga tushadi -> skaner ishlayveradi.
+
+
+----------------------------------------------------------------
+  O'CHIRISH
+----------------------------------------------------------------
+  "OCHIRISH.bat" ni ikki marta bosing.
+
+
+----------------------------------------------------------------
+  MUAMMOLARNI HAL QILISH
+----------------------------------------------------------------
+  • Skan kirillcha (rus harflarida) kelyapti:
+      Bu versiyada TUZATILGAN — dastur har doim ingliz/lotin o'qiydi.
+
+  • Logda hech narsa yo'q / skan ko'rinmayapti:
+      - Skaner ulanganini va "klaviatura rejimi"da ekanini tekshiring.
+      - Vazifa ishlayaptimi? Win+R -> taskschd.msc -> Task Scheduler
+        Library -> "QRWebhookScanner" -> holati "Running" bo'lsin.
+
+  • Skan logda [O'TKAZILMADI] deb chiqyapti:
+      Skaneringiz juda sekin yozadi. Bu holatda dasturni qayta
+      sozlash kerak (ishlab chiquvchiga murojaat qiling).
+
+  • "POST XATO" chiqyapti:
+      Internet yoki server bilan muammo. Internetni tekshiring.
+
+
+----------------------------------------------------------------
+  TEKSHIRUV BUYRUG'I (ixtiyoriy)
+----------------------------------------------------------------
+  Logni jonli kuzatish uchun PowerShell'da:
+
+      Get-Content "$env:LOCALAPPDATA\QRWebhook\qr_webhook.log" -Wait
+
+================================================================
